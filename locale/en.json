@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-fake-modulename",
+    "description": "Add display-only names and optional tags to existing models in Settings → Models → Custom models. A matching My Models group appears at the end of the official model list, below the DeepSeek API group; choosing a custom row still submits the real provider, model, and that model's own reasoning levels. API routing and reasoning logic are unchanged."
+  }
+}
