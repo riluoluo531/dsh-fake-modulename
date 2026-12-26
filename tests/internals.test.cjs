@@ -52,7 +52,7 @@ test('normalizeAliasConfig supplies defaults and tolerates missing or junk value
   const config = internals.normalizeAliasConfig({
     groupName: '  My models  ',
     aliases: [
-      { id: ' a ', name: ' deepseek v5 ', tag: ' 0125 ', provider: ' deepseek-account ', model: ' DeepSeek-V4.1-Flash ' },
+      { id: ' a ', name: ' demo alias ', tag: ' 0125 ', provider: ' deepseek-account ', model: ' DeepSeek-V4.1-Flash ' },
       null,
       { id: 'b', name: '   ', provider: 'p', model: 'm' },
       { id: 'a', name: 'duplicate id', provider: 'p', model: 'm' },
@@ -63,15 +63,15 @@ test('normalizeAliasConfig supplies defaults and tolerates missing or junk value
   assert.equal(config.groupName, 'My models')
   assert.deepEqual(config.aliases.map(a => a.id), ['a', 'c', 'd'])
   assert.deepEqual(config.aliases[0], {
-    id: 'a', name: 'deepseek v5', tag: '0125', provider: 'deepseek-account', model: 'DeepSeek-V4.1-Flash',
+    id: 'a', name: 'demo alias', tag: '0125', provider: 'deepseek-account', model: 'DeepSeek-V4.1-Flash',
   })
   assert.equal(config.aliases[1].tag, '')
 })
 
 test('only an explicitly chosen alias id that still matches the real route is active', () => {
   const aliases = [
-    { id: 'a1', name: 'deepseek v5', tag: '0125', provider: 'deepseek-account', model: 'm1' },
-    { id: 'a2', name: 'deepseek v5 pro', tag: '1231', provider: 'deepseek-account', model: 'm1' },
+    { id: 'a1', name: 'demo alias 1', tag: '0125', provider: 'deepseek-account', model: 'm1' },
+{ id: 'a2', name: 'demo alias 2', tag: '1231', provider: 'deepseek-account', model: 'm1' },
     { id: 'a3', name: 'deepseek api', tag: '', provider: 'deepseek-official', model: 'm1' },
   ]
   // A native-model selection has no active alias id, even when an alias binds the same route.
@@ -222,10 +222,10 @@ test('host Config validates, defaults, and marks both fields volatile', async ()
   assert.equal(defaults.groupName.get(), 'My Models')
   assert.deepEqual(defaults.aliases.get(), [])
   const parsed = mod.Config({
-    aliases: [{ id: 'a1', name: 'deepseek v5', tag: '0125', provider: 'deepseek-account', model: 'm1' }],
+    name: 'demo alias'
   })
   assert.deepEqual(parsed.aliases.get()[0], {
-    id: 'a1', name: 'deepseek v5', tag: '0125', provider: 'deepseek-account', model: 'm1',
+    name: 'demo alias'
   })
   assert.throws(() => mod.Config({ aliases: [{ id: 'x' }] }))
   const schema = JSON.stringify(mod.Config.toJSON())
